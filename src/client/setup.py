@@ -6,6 +6,7 @@ from client.settings import *
 from client.globals import *
 
 from client.core import Manifest, manifest
+from client.utils import GetPath
 
 # Função de setup inicial
 def Setup():
@@ -18,5 +19,4 @@ def Setup():
 # Cria os diretórios essenciais para o funcionamento do aplicativo
 def CreateDirectories():
     for dir in APPLICATION_DIRS:
-        path = os.getcwd() + dir
-        os.makedirs(path, exist_ok=True)
+        os.makedirs(GetPath(dir), exist_ok=True)

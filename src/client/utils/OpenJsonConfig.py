@@ -5,8 +5,10 @@ import json
 
 from typing import Any
 
+from .path import GetPath
+
 def OpenJsonConfig(filepath: str) -> dict[str, Any]:
-    path = os.getcwd() + filepath
+    path = GetPath(filepath)
 
     try:
         with open(path, "r") as file:

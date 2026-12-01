@@ -1,5 +1,7 @@
 # Funções de construção do fingerprint do aplicativo
 
+from __future__ import annotations
+
 import hashlib as hash
 import unicodedata, base64
 

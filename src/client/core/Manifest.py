@@ -9,7 +9,7 @@ from client import __version__
 
 from client.settings import *
 
-from client.utils import OpenJsonConfig
+from client.utils import OpenJsonConfig, GetPath
 from client.utils.math.numeric import GenerateHexadecimalStr
 
 class Manifest:
@@ -26,13 +26,13 @@ class Manifest:
     @staticmethod
     def Load(manifest: Manifest):
         manifest_file = "/manifest.json" if not DEBUG else "/data/client/manifest.json"
-        manifest_file_path = os.getcwd() + manifest_file
+        manifest_file_path = GetPath(manifest_file)
 
         manifest_exists = os.path.exists(manifest_file_path)
 
         # Cria um novo manifest se ele não existe
         if not manifest_exists:
-            manifest_template = os.getcwd() + "/templates/client/manifest.json.tpl"
+            manifest_template = GetPath("/templates/client/manifest.json.tpl")
 
             with open(manifest_template, "r") as template:
                 with open(manifest_file_path, "w") as manifest_new:
@@ -50,12 +50,11 @@ class Manifest:
         manifest = OpenJsonConfig(manifest_file)
 
         # Gera dados dinâmicos caso não existam
-
         if manifest["installID"] == "" or manifest["version"] == "":
             manifest["installID"] = "00" + GenerateHexadecimalStr(8)
             manifest["version"] = __version__
 
-        with open(os.getcwd() + manifest_file, "w") as file:
+        with open(GetPath(manifest_file), "w") as file:
             json.dump(manifest, file, indent=2)
 
 manifest = Manifest()

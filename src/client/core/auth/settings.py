@@ -4,13 +4,16 @@
 REQUIRE_LICENSE = False
 
 # Build ID
-BUILD_ID = None
+BUILD_ID = ""
 
 # Product Public Key
-PUBLIC_KEY = None
+PUBLIC_KEY = ""
+
+# Auth Server URL
+AUTH_SERVER_URL = ""
 
 # Arquivo de armazenamento do payload
-PAYLOAD_FILE = "/data/client/payload.json"
+PAYLOAD_FILE = ""
 
 # Arquivo de armazenamento do payload token
-PAYLOAD_TOKEN = "/data/client/token.dat"
+PAYLOAD_TOKEN = ""
